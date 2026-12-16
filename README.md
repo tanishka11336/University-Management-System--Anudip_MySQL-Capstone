@@ -14,7 +14,7 @@ responsive web dashboard for students, courses, and course enrollments.
 Open a terminal and run:
 
 ```powershell
-mysql -u root -p < "C:\Users\Tanishka\Desktop\Anudip_project\UniversityManagement.sql"
+mysql -u root -p < "Desktop\Anudip_project\UniversityManagement.sql"
 ```
 
 Alternatively, open `UniversityManagement.sql` in MySQL Workbench, select all,
