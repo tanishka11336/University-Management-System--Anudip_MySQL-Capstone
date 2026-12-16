@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">U</div>
+      <div><strong>UniHub</strong><span>Management</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="students">Students</button>
+      <button class="nav-item" data-view="courses">Courses</button>
+      <button class="nav-item" data-view="enrollments">Enrollments</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">UNIVERSITY PORTAL</p>
+        <h1 id="page-title">Dashboard</h1>
+      </div>
+      <button class="primary" id="add-record">+ Add Student</button>
+    </header>
+
+    <section id="status" class="status hidden"></section>
+
+    <section id="dashboard-view" class="view">
+      <div class="stats" id="stats"></div>
+      <div class="grid">
+        <article class="panel">
+          <div class="panel-head"><div><p>Overview</p><h2>Students by Major</h2></div></div>
+          <div id="major-list" class="major-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p>Recent activity</p><h2>Student Directory</h2></div></div>
+          <div id="recent-students"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="students-view" class="view hidden">
+      <article class="panel">
+        <div class="panel-head">
+          <div><p>Directory</p><h2>All Students</h2></div>
+          <input id="student-search" type="search" placeholder="Search students...">
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Student</th><th>Date of Birth</th><th>Major</th><th>Actions</th></tr></thead>
+          <tbody id="student-table"></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <section id="courses-view" class="view hidden">
+      <article class="panel">
+        <div class="panel-head"><div><p>Catalog</p><h2>Courses</h2></div>
+          <input id="course-search" type="search" placeholder="Search courses..."></div>
+        <div id="course-grid" class="card-grid"></div>
+      </article>
+    </section>
+
+    <section id="enrollments-view" class="view hidden">
+      <article class="panel">
+        <div class="panel-head"><div><p>Records</p><h2>Student Enrollments</h2></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Actions</th></tr></thead>
+          <tbody id="enrollment-table"></tbody>
+        </table></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="student-dialog">
+    <form id="student-form">
+      <div class="dialog-head"><div><p>Student record</p><h2 id="dialog-title">Add Student</h2></div>
+        <button type="button" class="icon-btn" id="close-dialog">×</button></div>
+      <input type="hidden" id="student-id">
+      <label>First name<input id="first-name" required></label>
+      <label>Last name<input id="last-name" required></label>
+      <label>Date of birth<input id="date-of-birth" type="date"></label>
+      <label>Major<input id="major"></label>
+      <div class="form-actions"><button type="button" class="secondary" id="cancel-dialog">Cancel</button>
+        <button type="submit" class="primary">Save Student</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="course-dialog">
+    <form id="course-form">
+      <div class="dialog-head"><div><p>Course record</p><h2 id="course-dialog-title">Add Course</h2></div>
+        <button type="button" class="icon-btn" id="close-course-dialog">×</button></div>
+      <input type="hidden" id="course-id">
+      <label>Course name<input id="course-name" required></label>
+      <div class="form-actions"><button type="button" class="secondary" id="cancel-course-dialog">Cancel</button>
+        <button type="submit" class="primary">Save Course</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="enrollment-dialog">
+    <form id="enrollment-form">
+      <div class="dialog-head"><div><p>Enrollment record</p><h2>Add Enrollment</h2></div>
+        <button type="button" class="icon-btn" id="close-enrollment-dialog">×</button></div>
+      <label>Student<select id="enrollment-student" required></select></label>
+      <label>Course<select id="enrollment-course" required></select></label>
+      <p id="enrollment-empty-message" class="form-message hidden"></p>
+      <div class="form-actions"><button type="button" class="secondary" id="cancel-enrollment-dialog">Cancel</button>
+        <button type="submit" class="primary" id="save-enrollment">Add Enrollment</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
